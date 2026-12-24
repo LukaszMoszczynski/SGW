@@ -213,14 +213,9 @@ section #go:enabled:hover{background:#ab3a31}
 section button{position:relative;overflow:clip}
 #pads button:enabled:hover{position:absolute}
 #pads button:enabled:hover:before{display:none}
-.touch #pads #movePad,.touch #pads #firePad{bottom:max(21%,110px)}
-.touch #pads #altPad{bottom:calc(max(21%,110px) + 10px)}
-.touch #pads #throwPad{bottom:calc(max(21%,110px) + 96px)}
-.touch #pads #reloadPad{bottom:calc(max(21%,110px) + 154px)}
 .touch #audio{top:1%;right:1%}.touch #audio button{font-size:14px;padding:8px 11px}
 section #openShop{color:#d9e0e4;border-color:#66727d}
 @media(max-aspect-ratio:3/2){section #go{display:block;margin:14px 0 9px}section main>p{max-width:45vw}section main small{max-width:46vw;white-space:normal}}
-@media(max-height:500px){.touch #pads #reloadPad{right:calc(4% + 212px);bottom:195px}}
 #shop #outfit img.front{height:clamp(170px,42vh,440px)}
 #shop #outfit button:disabled img{opacity:1;filter:drop-shadow(0 5px 8px #000a)}
 section main small{max-width:47vw;white-space:normal;line-height:1.75}
@@ -489,6 +484,54 @@ body>section:has(h1){background:linear-gradient(180deg,#010b1900 5%,#06101b18 25
 #audio #language130{display:inline-block;min-width:68px;color:#b6cadd;font-weight:700;letter-spacing:.04em}
 #audio #language130 b{color:#fff;border-bottom:2px solid #ef1748;padding-bottom:2px}
 #audio #language130:hover{background:#243a4b;border-color:#fff}
+/* Landscape touch HUD. Leave the lower corners to the player's thumbs. */
+@media (orientation:landscape){
+ .touch #pads{--stick:clamp(100px,25dvh,138px);--key:clamp(55px,12dvh,66px);--edge:3.2vw;--base:max(4dvh,14px);--inner:calc(var(--edge) + var(--stick) + 10px)}
+ .touch #pads button{font-size:clamp(12px,1.3vw,15px);border:1.5px solid #cceeff99;background:#04101d66;text-shadow:0 1px 3px #000;box-shadow:none}
+ .touch #pads button:active{background:#183c54ad;border-color:white}
+ .touch #pads :is(#movePad,#firePad){width:var(--stick);height:var(--stick);bottom:var(--base)}
+ .touch #pads #movePad{left:var(--edge)}
+ .touch #pads #firePad{right:var(--edge)}
+ .touch #pads i{width:44%;height:44%;background:#1026379c}
+ .touch #pads :is(#altPad,#reloadPad,#throwPad){width:var(--key);height:var(--key);right:var(--inner);bottom:var(--base);font-size:12px}
+ .touch #pads #altPad i{width:74%;height:74%;font-size:16px}
+ .touch #pads #throwPad{bottom:calc(var(--base) + var(--key) + 7px)}
+ .touch #pads #reloadPad{right:calc(var(--inner) + var(--key) + 7px)}
+ .touch #pads #pausePad{top:1.5dvh;left:calc(50% + 58px);width:52px;height:52px;font-size:17px}
+ .touch body:has(#commander49:not([hidden])) #pads #pausePad{left:calc(50% + 17vw);width:44px;height:44px}
+ .touch #hud #commander49{width:33vw}
+ .touch #hud .panel{top:1.5dvh;bottom:auto;width:clamp(150px,18vw,220px);min-width:0;padding:3px 6px;border-left-width:2px;background:#04101dcc;box-shadow:none}
+ .touch #hud .panel label,.touch #hud #shield{font:700 11px/14px Arial;gap:3px}
+ .touch #hud .panel strong{font:900 13px/14px Arial;white-space:nowrap}
+ .touch #hud .panel article{height:3px;margin:1px 0 0}
+ .touch #hud .panel article.armor{margin-bottom:2px}
+ .touch #hud #gun label{flex-direction:row;align-items:center;min-height:24px}
+ .touch #hud #gun{min-height:36px}
+ .touch #hud #pack,.touch #hud #location{width:auto;max-width:22vw;padding:4px 8px;font-size:12px;line-height:16px;background:#04101da8}
+ .touch #hud #pack{top:calc(1.5dvh + 39px);gap:4px;padding-block:1px}
+ .touch #hud #pack img{width:20px;height:20px}
+ .touch #hud #stock{display:inline;margin-left:6px;font-size:13px}
+ .touch #hud #location{top:calc(1.5dvh + 49px)}
+ .touch.testing #hud #location{padding:9px 13px}
+ .touch #hud #top{font-size:25px;padding:7px 12px}
+ .touch #hud #info{top:max(12dvh,53px);font-size:13px;letter-spacing:.5px;padding:5px 8px;white-space:normal;text-align:center;max-width:44vw}
+ .touch #hud #commander49:not([hidden])~#info{top:72px}
+ .touch #hud #status63{width:32vw;left:43%;bottom:2dvh}
+ .touch #hud #shield{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .touch #hud #life label{white-space:nowrap}
+ .touch #hud #gun span{font-size:11px;line-height:12px;min-width:0;overflow-wrap:anywhere}
+ .touch #hud #speechText{left:43%;max-width:32vw;padding:4px 8px;font-size:13px}
+ .touch #hud #pack{max-width:26vw}
+ .touch #hud #type{font-size:11px}
+ .touch #hud #status63 #loot{font-size:11px}
+ .touch #last{padding:2dvh 3vw}
+ .touch #last header{display:flex;height:6dvh}
+ .touch #last #strip{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,183dvh);margin:1.5dvh auto;gap:1vw}
+ .touch #last #strip figure{border-width:2px}
+ .touch #last #strip figcaption{font-size:clamp(12px,2.9dvh,17px);line-height:1.18;padding:1dvh}
+ .touch #last footer{display:flex;justify-content:center;gap:12px;margin:0}
+ .touch #last footer button{font-size:14px;min-height:42px;padding:8px 18px;margin:0}
+}
 </style><style>#shop #parts .meter29{display:block;width:100%;height:6px;margin:6px 0;background:linear-gradient(to right,#f3f8ff var(--p),#88b4cc var(--p) calc(var(--p) + var(--step)),#374856 0);mask:repeating-linear-gradient(90deg,black 0 calc(var(--step) - 2px),transparent 0 var(--step))}#shop #parts button h2{font-size:clamp(12px,1.1vw,18px)}</style><style>
 #songs #songChoices button{display:grid;grid-template-columns:2ch minmax(0,1fr) max-content;gap:12px;align-items:center;padding:11px 12px;white-space:normal;height:auto;line-height:1.2}
 #songs #songChoices button strong{font:800 clamp(14px,1.35vw,18px)/1.18 system-ui;letter-spacing:0;text-align:left;overflow-wrap:anywhere;white-space:normal;min-width:0}
@@ -7777,17 +7820,49 @@ async function boot() {
     const segments180 = [[1, 0, 8, 2], [9, 1, 2, 8], [9, 11, 2, 8], [1, 18, 8, 2], [0, 11, 2, 8], [0, 1, 2, 8], [1, 9, 8, 2]];
     parade114.drawImage(pilot, 0, 0, 1086, 1448);
     // Each bank is bounded by the fixed steel collars, in portrait coordinates.
-    const banks180 = [[507, 1066, 113], [486, 1130, 126], [499, 1200, 110], [729, 1073, 91], [701, 1140, 98], [714, 1213, 86]];
-    for (const [x, y] of banks180) {
-        // Continue the dark ribbing from the unlit section with matching curvature.
-        const c = parade114;
+    // Each coil uses one continuous run of fins. Hide the painted pulse right
+    // up to the curved end caps so it cannot peek through the moving light.
+    const ribs185 = [
+        [111, 36, 64, 11, 12], [92, 98, 71, 11, 12], [105, 169, 69, 11, 12],
+        [334, 43, 69, 9, 12], [310, 109, 74, 9, 12], [320, 182, 74, 9, 12]
+    ].map(([x, y, h, count, pitch], i) => {
+        const c = parade114, tilt = i < 3 ? .033 : .052;
         c.save();
-        c.translate(x, y);
-        c.clip(new Path2D('M11 0 Q-16 29 5 66 L55 69 Q35 40 56 2Z'));
-        c.drawImage(pilot, x + 48, y + 2, 39, 68, 0, 0, 48, 67);
-        c.drawImage(pilot, x + 51, y + 2, 25, 68, 39, 2, 25, 67);
+        c.translate(x + 400, y + 1030);
+        c.transform(1, tilt, 0, 1, 0, 0);
+        c.beginPath();
+        c.rect(-18, -1, 120, h + 2);
+        c.clip();
+        const curve = (u) => `M${u + 9} 0 C${u - 9} 3 ${u - 10} ${h - 4} ${u + 5} ${h}`;
+        const metal = c.createLinearGradient(0, 0, 0, h);
+        ['#202532', '#acb4c0', '#525764', '#191c24', '#30333b', '#10111a', '#06060b', '#37343a', '#121217'].forEach((v, j) => metal.addColorStop([0, .058, .17, .36, .45, .69, .88, .97, 1][j], v));
+        const glint = c.createLinearGradient(0, 0, 0, h);
+        ['#878c94', '#f4f6fa', '#9fa7b8', '#444a52', '#625f63', '#2a282a', '#686063'].forEach((v, j) => glint.addColorStop([0, .08, .2, .39, .45, .88, 1][j], v));
+        const run = Array.from({ length: count }, (_, j) => {
+            const u = j * pitch + 3;
+            if (j < 5) {
+                c.strokeStyle = '#09090e';
+                c.lineWidth = 13;
+                c.stroke(new Path2D(curve(u)));
+                c.strokeStyle = metal;
+                c.lineWidth = 9;
+                c.stroke(new Path2D(curve(u)));
+                c.strokeStyle = glint;
+                c.lineWidth = 2.5;
+                c.stroke(new Path2D(curve(u - 3.5)));
+                for (let k = 0; k < 48; k++) {
+                    const v = (k * 17.73 + j * 9) % h, r = v / h;
+                    c.fillStyle = k % 2 ? '#ffffff24' : '#05061252';
+                    c.fillRect(u - 5 + 12 * (2 * r - 1) ** 2 + (k * 5.7) % 7 - 3, v, 1.3, .85);
+                }
+            }
+            const path = new Path2D();
+            path.addPath(new Path2D(curve(u)), c.getTransform());
+            return { path, offset: (i < 3 ? 0 : .63) + j / (count - 1) * .48 + i % 3 * .045 };
+        });
         c.restore();
-    }
+        return run;
+    });
     // Cut the stationary tips out of the portrait. The housing and hands remain fixed.
     parade114.save();
     parade114.clip(new Path2D('M914 1059 C852 1066 837 1312 900 1317 L1100 1320 V1059Z'));
@@ -7808,16 +7883,6 @@ async function boot() {
         c.drawImage(pilot, 885, 1156, 121, 76, 0, 0, 121, 76);
     }
     const tubeShadow185 = new Path2D('M0 -37 L84 -34 C108 -34 108 36 83 36 L-2 32 C-19 31 -20 -37 0 -37Z');
-    const ribs185 = banks180.map(([x, y, w], i) => {
-        const count = [10, 11, 10, 8, 9, 8][i];
-        return Array.from({ length: count }, (_, j) => {
-            const u = j / (count - 1), k = x + 5 + u * (w - 10), v = y + u * 5;
-            const path = new Path2D();
-            path.moveTo(k + 6, v + 3);
-            path.bezierCurveTo(k - 6, v + 13, k - 7, v + 51, k + 3, v + 62);
-            return { path, offset: (i < 3 ? 0 : .63) + u * .48 + i % 3 * .045 };
-        });
-    });
     function dadzbog180(g, t, still) {
         g.save();
         const cycle = t * T / 6.4;
