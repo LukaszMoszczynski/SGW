@@ -532,6 +532,34 @@ body>section:has(h1){background:linear-gradient(180deg,#010b1900 5%,#06101b18 25
  .touch #last footer{display:flex;justify-content:center;gap:12px;margin:0}
  .touch #last footer button{font-size:14px;min-height:42px;padding:8px 18px;margin:0}
 }
+/* Mask the unused viewport around the transparent launch sequence. */
+#intercept118{position:fixed;inset:0;margin:auto;width:min(100vw,177.77778dvh);height:min(100dvh,56.25vw);box-shadow:0 0 0 110vmax #02040a;z-index:20000;pointer-events:auto}
+body.intercepting :is(#audio,#songs,#pads,#hud){display:none!important}
+@media (orientation:landscape){
+ .touch #audio{top:8px;right:2vw;text-align:right;white-space:nowrap}
+ .touch #audio button{font:700 clamp(14px,1.7vw,18px) Arial;padding:7px 12px;min-height:44px;vertical-align:top;background:#081727f5;color:#f7faff}
+ .touch #audio #language130{margin-left:5px}
+ .touch #audio:not(.expanded194) button:not(#options194,#language130){display:none}
+ .touch #audio.expanded194{width:min(310px,47vw);padding:8px;max-height:calc(100dvh - 16px);overflow:auto;background:#06111ff7;border:1px solid #61778b;box-shadow:0 12px 30px #000b;z-index:20}
+ .touch #audio.expanded194 #options194{background:#971632;border-color:#ff5573;width:100%}
+ .touch #audio.expanded194 button:not([hidden]){display:block;width:100%;margin:0 0 4px;white-space:normal;height:auto}
+ .touch #audio.expanded194 #language130{margin:0}
+ .touch #audio.expanded194 #tune{max-width:none}
+ .touch body>section{padding:10px 4vw;background:linear-gradient(90deg,#020914f5,#04111ee0 35%,#04101d85 51%,transparent 66%)}
+ .touch body>section main>b{font-size:clamp(10px,1.4vw,14px);letter-spacing:2px;gap:8px}
+ .touch body>section main h1{font-size:clamp(25px,min(6vw,10dvh),72px);margin:2dvh 0}
+ .touch body>section main #progress{margin:2dvh 0;font:700 clamp(12px,1.6vw,17px)/1.3 Arial}
+ .touch body>section main :is(#primary,#actions){width:min(48vw,480px);gap:7px;margin:7px 0 0}
+ .touch body>section main :is(#primary,#actions) :is(button,#go){font-size:clamp(13px,1.65vw,18px)!important;min-height:clamp(38px,10dvh,54px)!important;margin:0!important;padding:5px 6px!important}
+ .touch body>section main #actions #lab{width:100%;flex:1}
+}
+@media (orientation:landscape) and (max-height:350px){
+ .touch body>section main h1{font-size:9dvh;margin:1dvh 0}
+ .touch body>section main #progress{margin:1dvh 0}
+ .touch body>section main :is(#primary,#actions){gap:4px;margin-top:4px}
+ .touch body>section main :is(#primary,#actions) :is(button,#go){min-height:34px!important}
+}
+
 </style><style>#shop #parts .meter29{display:block;width:100%;height:6px;margin:6px 0;background:linear-gradient(to right,#f3f8ff var(--p),#88b4cc var(--p) calc(var(--p) + var(--step)),#374856 0);mask:repeating-linear-gradient(90deg,black 0 calc(var(--step) - 2px),transparent 0 var(--step))}#shop #parts button h2{font-size:clamp(12px,1.1vw,18px)}</style><style>
 #songs #songChoices button{display:grid;grid-template-columns:2ch minmax(0,1fr) max-content;gap:12px;align-items:center;padding:11px 12px;white-space:normal;height:auto;line-height:1.2}
 #songs #songChoices button strong{font:800 clamp(14px,1.35vw,18px)/1.18 system-ui;letter-spacing:0;text-align:left;overflow-wrap:anywhere;white-space:normal;min-width:0}
@@ -12087,7 +12115,7 @@ async function boot() {
             haze(homeWall65.x + 8, homeWall65.y + 15, homeWall65.w * 1.52, '#0c0907d1');
     }
     const intercept118 = document.createElement('canvas');
-    intercept118.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:20000;pointer-events:none';
+    intercept118.id = 'intercept118';
     const sky118 = document.createElement('canvas');
     function interception118(t, dt) {
         const film = intercept118, g = film.getContext('2d');
@@ -12121,11 +12149,6 @@ async function boot() {
             y = py;
             sfx('ship');
         }
-        const aspect = innerWidth / innerHeight;
-        film.style.objectFit = 'contain';
-        film.style.background = 'transparent';
-        if (aspect !== 16 / 9)
-            film.style.boxShadow = '0 0 0 100vmax #02050b';
         g.clearRect(0, 0, 1280, 720);
         const launch = ease(.53, 1.54), reveal = ease(1.02, 1.56);
         if (t < 1.58) {
@@ -12166,7 +12189,7 @@ async function boot() {
             const pull = ease(4.04, 5.87), lock = ease(3.13, 3.54), seal = ease(5.78, 6.17), jump = ease(6.23, 7.05);
             const drive = jump ** 3, zoom = 1 + .14 * ease(1.3, 5.2) - .08 * jump;
             const bayX = 610 + drive * 3160 + 52 * ease(1.2, 5.88), bayY = 290 - 23 * ease(1.2, 5.88) - drive * 140;
-            const px = 332 + 324 * ease(.65, 3.97) + 6 * pull, py = 874 - 402 * ease(.68, 3.67) - 219 * pull;
+            const px = 332 + 324 * ease(.65, 3.97) + 6 * pull, py = 874 - 365 * ease(.68, 3.67) - 257 * pull;
             if (sound && ac) {
                 if (cue(1.57)) {
                     note(142, 39, 2.4, .31, 'triangle', ac.currentTime, .45);
@@ -12238,36 +12261,17 @@ async function boot() {
                     halo(g, -15, 0, 50, '#ffbd67');
                     g.restore();
                 }
-            g.save();
-            g.scale(4.5, 4.5);
-            g.drawImage(vessels68[3], -405, -233, 1024, 347);
-            g.restore();
-            // Overhanging hangar lip and running lights, aligned to the keel.
-            const metal = g.createLinearGradient(0, -65, 0, 8);
-            for (const [p, c] of [[0, '#141620'], [.36, '#413534'], [.42, '#967456'], [.51, '#251d20'], [.86, '#090d14'], [1, '#655244']])
-                metal.addColorStop(p, c);
-            g.fillStyle = metal;
-            g.beginPath();
-            g.moveTo(-155, -53);
-            g.lineTo(159, -53);
-            g.lineTo(95, 5);
-            g.lineTo(-95, 5);
-            g.fill();
-            for (let j = -6; j <= 6; j++) {
-                g.fillStyle = '#ff4026';
-                g.fillRect(19 * j - 5, -35, 10, 3);
-                halo(g, 19 * j, -34, 11, '#ff401d99');
+            // Anchor the tractor beam at the illuminated gate below the rose window.
+            const carrier = royalty161[3], span = 2430;
+            g.drawImage(carrier, -span * 854 / 2172, -span * 460 / 2172, span, span * carrier.naturalHeight / carrier.naturalWidth);
+            const aperture = lock * (1 - seal);
+            if (aperture > 0) {
+                g.globalCompositeOperation = 'lighter';
+                g.globalAlpha = aperture;
+                halo(g, 0, -12, 84, '#ff122aaa');
+                g.scale(1, .34);
+                halo(g, 0, 0, 55, '#fff6ca');
             }
-            const aperture = 1 - seal;
-            g.fillStyle = '#070915';
-            g.beginPath();
-            g.ellipse(0, -2, 85, 12, 0, 0, T);
-            g.fill();
-            g.save();
-            g.scale(1, .17);
-            halo(g, 0, 0, 114 * aperture + .1, '#fe3539');
-            halo(g, 0, 0, 76 * aperture + .1, '#fff4e8');
-            g.restore();
             g.restore();
             const field = lock * (1 - seal);
             if (field > 0) {
@@ -12305,6 +12309,7 @@ async function boot() {
             }
             if (t < 5.92) {
                 g.save();
+                g.globalAlpha = reveal * (1 - ease(5.58, 5.91));
                 g.beginPath();
                 g.rect(0, bayY, 1280, 720);
                 g.clip();
@@ -12324,7 +12329,7 @@ async function boot() {
                 g.drawImage(rescue, 756, 600, 490, 560, -245, -280, 490, 560);
                 if (field) {
                     g.globalCompositeOperation = 'lighter';
-                    g.globalAlpha = field * .6;
+                    g.globalAlpha *= field * .6;
                     halo(g, 0, -103, 328, '#ff1842');
                 }
                 g.restore();
@@ -12346,14 +12351,14 @@ async function boot() {
         g.fillRect(0, 0, 1280, 48);
         g.fillRect(0, 672, 1280, 48);
         const en67 = document.documentElement.lang === 'en';
-        const line = t < 3.16 ? (en67 ? 'All three aboard.' : 'Cała trójka na pokładzie.') : t < 5.94 ? (en67 ? 'Wait, something’s pulling us…' : 'Zaczekaj, coś nas ciągnie…') : ('UTRACONO ŁĄCZNOŚĆ');
+        const line = t < 3.16 ? (en67 ? 'All three aboard.' : 'Cała trójka na pokładzie.') : t < 5.94 ? (en67 ? 'Wait, something’s pulling us…' : 'Zaczekaj, coś nas ciągnie…') : (en67 ? 'SIGNAL LOST' : 'UTRACONO ŁĄCZNOŚĆ');
         const name = t < 3.16 ? (en67 ? 'SISTER' : 'SIOSTRA') : t < 5.94 ? (en67 ? 'WIFE' : 'ŻONA') : '';
         g.textAlign = 'center';
         g.fillStyle = '#eff7ff';
-        g.font = '600 23px Arial';
-        g.fillText(line, 640, 704);
+        g.font = touch ? '700 30px Arial' : '600 23px Arial';
+        g.fillText(line, 640, touch ? 706 : 704);
         if (name) {
-            g.font = 'bold 16px monospace';
+            g.font = touch ? 'bold 23px monospace' : 'bold 16px monospace';
             g.fillStyle = '#b9defa';
             g.fillText(name, 640, 32);
         }
@@ -19109,7 +19114,8 @@ async function boot() {
         sfx('load');
     } }
     let moveX = 0, moveY = 0, aimX = 1, aimY = 0, aimRange = 230;
-    // Mobile browsers require a direct tap on the page before requesting fullscreen.
+    // A rotation may grant fullscreen. Keep the next gesture available if it does not.
+    let landscape195 = () => { };
     function mobileScreen178() {
         const root = document.documentElement;
         const doc = document;
@@ -19118,17 +19124,51 @@ async function boot() {
         const button = document.createElement('button');
         button.id = 'screen178';
         button.type = 'button';
-        $('#audio').append(button);
+        const controls = $('#audio');
+        controls.append(button);
+        const settings = document.createElement('button');
+        settings.id = 'options194';
+        settings.type = 'button';
+        settings.setAttribute('aria-controls', 'tune music sound volume53 screen178');
+        controls.prepend(settings);
+        function options(open) {
+            controls.classList.toggle('expanded194', open);
+            settings.setAttribute('aria-expanded', String(open));
+        }
+        options(false);
+        settings.onclick = () => { closeSongs(); options(!controls.classList.contains('expanded194')); };
+        document.addEventListener('pointerdown', e => { if (!controls.contains(e.target))
+            options(false); }, true);
+        controls.addEventListener('click', e => {
+            if (e.target instanceof Element && e.target.closest('#tune,#volume53'))
+                options(false);
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && controls.classList.contains('expanded194')) {
+            options(false);
+            settings.focus();
+        } });
         const label = () => {
             const en = root.lang === 'en';
+            settings.textContent = en ? '⚙  Settings' : '⚙  Ustawienia';
             button.textContent = active() ? (en ? 'Exit full screen' : 'Wyjdź z pełnego ekranu') : (en ? 'Full screen' : 'Pełny ekran');
             button.setAttribute('aria-pressed', String(active()));
             button.hidden = !!standalone();
         };
-        let optedOut = false, pending = false, requested = false, wasFull = active();
+        let optedOut = false, pending = false, requested = false, wasFull = active(), retry = false;
+        const portrait = matchMedia('(orientation:portrait)');
+        landscape195 = () => {
+            if (active() || standalone() || optedOut)
+                return;
+            requested = false;
+            retry = true;
+            void enter();
+        };
         function changed() {
+            if (active())
+                retry = false;
             if (wasFull && !active()) {
-                optedOut = true;
+                optedOut = !portrait.matches;
+                requested = false;
                 if (mode === 'play')
                     stop('Pauza', true);
             }
@@ -19141,7 +19181,7 @@ async function boot() {
             setTimeout(label, 4500);
         }
         async function enter(manual = false) {
-            if (active() || standalone() || pending || (!manual && (optedOut || requested)))
+            if (active() || standalone() || pending || portrait.matches || (!manual && (optedOut || requested)))
                 return;
             requested = true;
             pending = true;
@@ -19154,6 +19194,7 @@ async function boot() {
                     hint();
             }
             catch {
+                requested = false;
                 if (manual)
                     hint();
             }
@@ -19162,6 +19203,7 @@ async function boot() {
             }
         }
         button.onclick = () => {
+            retry = false;
             if (!active()) {
                 optedOut = false;
                 void enter(true);
@@ -19178,8 +19220,12 @@ async function boot() {
         new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
         label();
         document.addEventListener('click', e => {
-            if (e.isTrusted && e.target instanceof Element && e.target.closest('#go,#launch,#again,#guide button,#lab,#newGame'))
+            if (!e.isTrusted || !(e.target instanceof Element) || e.target.closest('#screen178') || portrait.matches)
+                return;
+            if (retry || e.target.closest('#go,#launch,#again,#guide button,#lab,#newGame')) {
+                retry = false;
                 void enter();
+            }
         }, true);
     }
     // Only correct a small error on the primary fire stick in the opening missions.
@@ -19524,7 +19570,10 @@ async function boot() {
         if (!touch)
             return;
         if (!portrait167.matches) {
+            const rotated = rotate167.open;
             rotate167.close();
+            if (rotated)
+                landscape195();
             return;
         }
         if (mode === 'play')
@@ -19594,7 +19643,7 @@ async function boot() {
             lamp.alpha = 0;
         }
         if (mode === 'abduct') {
-            rescueScene(dt);
+            rescueScene(Math.min(.1, t.deltaMS / 1000));
             return;
         }
         if (mode === 'regicide') {
