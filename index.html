@@ -502,6 +502,11 @@ section main h1 .alloy:nth-child(2){left:.105em}
 #comic #panels.atlas68 canvas{width:100%;height:clamp(90px,18vh,230px);background:none;object-fit:contain}
 #comic #panels.atlas68 aside{background:none;color:#dae6ed;padding:8px;font:500 clamp(13px,1.3vw,20px)/1.44 Arial}
 #comic #panels.atlas68 b{display:block;color:#f3f8ff;margin-bottom:8px;font:900 clamp(15px,1.65vw,24px) Arial}
+@media(min-width:1440px) and (min-aspect-ratio:8/5){
+ html:not(.touch) body>section:has(h1){
+  padding-left:clamp(7vw,min(22vw - 216px,32vw - 38vh),18vw)
+ }
+}
 body>section:has(h1){background:linear-gradient(180deg,#010b1900 5%,#06101b18 25%,#01061030 80%),radial-gradient(ellipse 75% 65% at 0% 61%,#030811f7 6%,#04101ced 35%,#050e1888 71%,transparent 100%)}
 #comic #panels.novel68{align-items:stretch;gap:12px;margin:2.4vh 0}
 #comic #panels.novel68 div{transform:none;background:#efe4cd;border:3px solid #efe4cd;min-width:0;box-shadow:0 12px 35px #0007}
