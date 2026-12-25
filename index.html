@@ -1,4 +1,23 @@
 <!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=1100,viewport-fit=contain"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Starszy Galaktyczny Wojownik</title>
+<link rel="canonical" href="https://lukaszmoszczynski.github.io/SGW/">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="description" content="Obroń Ziemię, dopadnij Imperatora i sprowadź rodzinę do domu. Polska strzelanka science fiction z hordami Roju i grillem na deser. Zagraj w przeglądarce.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://lukaszmoszczynski.github.io/SGW/">
+<meta property="og:title" content="Starszy Galaktyczny Wojownik">
+<meta property="og:description" content="Obroń Ziemię, dopadnij Imperatora i sprowadź rodzinę do domu. Polska strzelanka science fiction z hordami Roju i grillem na deser. Zagraj w przeglądarce.">
+<meta property="og:image" content="https://lukaszmoszczynski.github.io/SGW/og-pl.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Starszy Galaktyczny Wojownik w pancerzu Chrobry na tle Ziemi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Starszy Galaktyczny Wojownik">
+<meta name="twitter:description" content="Obroń Ziemię, dopadnij Imperatora i sprowadź rodzinę do domu. Polska strzelanka science fiction z hordami Roju i grillem na deser. Zagraj w przeglądarce.">
+<meta name="twitter:image" content="https://lukaszmoszczynski.github.io/SGW/og-pl.jpg">
+<meta name="twitter:image:alt" content="Starszy Galaktyczny Wojownik w pancerzu Chrobry na tle Ziemi">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071018;color:#f6f7ec;font: bold 14px Arial;overflow:hidden}
 canvas,#hud,section,#shade{position:absolute;inset:0;width:100%;height:100%}#ground{z-index:-1}
@@ -276,10 +295,17 @@ section #actions button{font-size:13px;border-color:#ad824d;color:#f3f8ff;paddin
 #campaign{z-index:20}#campaign::backdrop{backdrop-filter:blur(7px)}
 
 section h1 .alloy{display:block;width:max-content;max-width:none;position:relative;font:inherit;font-style:normal;line-height:.945;letter-spacing:-.043em;transform:skewX(-7deg) scaleX(.945);transform-origin:left center;color:transparent;text-shadow:none;-webkit-text-stroke:.009em #e0eaf38c;background:linear-gradient(112deg,transparent 35%,#fff9 44%,transparent 51%) 160% 0 / 300% 100% no-repeat,linear-gradient(177deg,#98a3b2 2%,#fff 23%,#f3f5f8 43%,#c2cbd5 49%,#fff 49.8%,#af0023 50.6%,#ed123a 62%,#ff2943 72%,#bb0025 88%,#640719 97%);background-clip:text;filter:drop-shadow(0 .022em 0 #465264) drop-shadow(0 .038em 0 #141920) drop-shadow(0 .05em .06em #000a);animation:glintSGW 8s ease-in-out infinite}
-section h1 .alloy:first-child{background-image:linear-gradient(112deg,transparent 35%,#fff9 44%,transparent 51%),linear-gradient(#fff,#ddd)}
-section h1 .alloy:last-child{background-image:linear-gradient(112deg,transparent 35%,#fff9 44%,transparent 51%),linear-gradient(177deg,#8e001a,#ff4658 21%,#ed1538 49%,#99001e 51%,#ef0a31 75%,#9a001c 95%);animation-delay:.19s}
-section h1 .alloy:not(:first-child){-webkit-text-stroke:.006em #fff5;filter:drop-shadow(0 .022em 0 #70051e) drop-shadow(0 .038em 0 #210613) drop-shadow(0 .05em .06em #000a)}
-
+section main h1 .alloy{
+ --face:linear-gradient(#fff 12%,#f8faff 48%,#c6d3e2 88%,#f8fcff 92%);
+ background-image:linear-gradient(112deg,transparent 37%,#fffc 44%,transparent 50%),var(--face);
+ -webkit-text-stroke:.008em #ffffff80;
+ filter:drop-shadow(.009em .025em 0 #b51333) drop-shadow(.012em .038em 0 #74031b) drop-shadow(.018em .034em 0 #190614) drop-shadow(.02em .045em .04em #000b)
+}
+section main h1 .alloy:nth-child(2){animation-delay:.1s}
+section main h1 .alloy:last-child{
+ --face:linear-gradient(#ff7074 6%,#ff394b 34%,#f0133a 65%,#c30029 92%);
+ -webkit-text-stroke:.009em #ff697780;animation-delay:.2s
+}
 @keyframes glintSGW{0%,68%{background-position:160% 0,0 0}90%,100%{background-position:-60% 0,0 0}}
 @media(prefers-reduced-motion:reduce){section h1 .alloy{animation:none!important}}
 
