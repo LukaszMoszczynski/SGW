@@ -1458,6 +1458,43 @@ html:not(.touch) body:not(.play) #songs{top:calc(clamp(10px,2vh,28px) + 52px);ri
 .touch #audio kbd{display:none}.touch #audio.expanded194 #options194{margin:0 0 4px}
 .touch #audio button{border-radius:6px}
 .touch #audio.expanded194{border-radius:10px}
+/* Toolbar 348 */
+#language130 b{font:inherit;letter-spacing:inherit}
+@media(max-width:980px){
+ html:not(.touch) body:not(.play) #audio kbd{display:none}
+ html:not(.touch) body:not(.play) #audio #tune{max-width:16vw}
+ html:not(.touch) body:not(.play) #audio button{padding-inline:6px}
+}
+@media(max-width:800px){
+ :where(html:not(.touch) body:not(.play)) #audio:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);width:min(43vw,280px)}
+ html:not(.touch) body:not(.play) #audio button{height:30px;margin:0}
+ html:not(.touch) body:not(.play) #audio #tune{grid-column:span 2;max-width:100%;min-width:0}
+ html:not(.touch) body:not(.play) #audio #language130{grid-area:1/3;min-width:0}
+ html:not(.touch) body:not(.play) #songs{top:94px;max-height:calc(100dvh - 106px)}
+}
+.touch body:not(.play) #audio{
+ right:max(2vw,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));
+ background:linear-gradient(150deg,#142c40f7,#081524f7 65%);border:1px solid #789ab66e;border-radius:10px;
+ box-shadow:0 6px 24px #0007,inset 0 1px #bbe6ff15;padding:3px;line-height:0}
+.touch body:not(.play) #audio button{
+ color:#e7f2ff;box-shadow:none;background:transparent;border:1px solid transparent;
+ min-height:54px;font:700 clamp(18px,1.8vw,22px)/1.2 Arial,sans-serif}
+.touch #audio:not(.expanded194) #options194,.touch body:not(.play) #audio.expanded194 #tune{
+ background:#21435c99;color:#c5efff;border-color:#76a4be70}
+.touch body:not(.play) #audio.expanded194{
+ width:min(380px,46vw);padding:6px;max-height:calc(100dvh - 16px - env(safe-area-inset-top));
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+:where(.touch body:not(.play)) #audio.expanded194:not([hidden]){display:grid}
+.touch body:not(.play) #audio.expanded194 button{margin:0;background:#0b1c2d;border-color:#678cab42}
+.touch #audio.expanded194 :is(#options194,#tune,#language130){grid-column:1/-1}
+.touch body:not(.play) #audio.expanded194 #options194{background:#971632}
+.touch #audio.expanded194 #tune{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.touch body:not(.play) #audio #language130{margin:0;background:#030e1b99;padding-inline:16px}
+.touch #audio #language130 b{color:#fff;border-bottom:2px solid #ff244d}
+@media(max-height:360px){.touch body:not(.play) #audio button{min-height:44px}}
+.touch section main h1 .alloy{filter:none}
+.touch section main h1:has(.alloy){animation-fill-mode:backwards;filter:drop-shadow(0 .035em 0 #b51333) drop-shadow(.012em .039em 0 #530518) drop-shadow(.02em .045em .04em #000b)}
+
 
 
 @media(min-width:1200px) and (min-height:750px){
