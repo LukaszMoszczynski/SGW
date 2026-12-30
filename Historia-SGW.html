@@ -35,13 +35,24 @@ button:disabled{opacity:.36;cursor:default}
 #prev,#next{min-width:0}#title{font-size:14px}#count{display:block;font-size:10px;margin:0}nav{flex-wrap:wrap}
 }
 #stage:has(.wide){touch-action:pan-x pan-y pinch-zoom}
+
+#contents.bound[open]{display:grid;grid-template-columns: minmax(0, .92fr) minmax(0,1fr);padding:0;width:min(920px,94vw,128dvh);max-height:94dvh;overflow:hidden;background:#efdfbf}
+#chapters{padding:18px 22px;overflow:auto;max-height:91dvh;background:linear-gradient(90deg,#84582c59,transparent 7%)}
+#contents.bound #jacket{display:block;position:relative;overflow:hidden;padding:0;min-height:0;cursor:pointer;background:#121923;container-type:inline-size}
+#jacket canvas,#jacket:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;filter:contrast(1.09) saturate(.95)}
+#jacket:after{content:'';background:linear-gradient(90deg,transparent 87%,#120c09a8),radial-gradient(#17081035 .75px,transparent 1px) 0 0/3px 3px,linear-gradient(#110912ad,transparent 40%,transparent 78%,#100c0ee8)}
+#jacket strong,#jacket small{position:absolute;z-index:1;left:5%;color:#fff7dc;text-align:left}
+#jacket strong{top:4%;font:italic 1000 10.3cqw/.95 Arial;letter-spacing:-.06em;transform:rotate(-5deg);text-shadow:2px 3px #1e1115,4px 6px #a50e22;-webkit-text-stroke:1px #321616}
+#jacket small{bottom:4%;font:bold 3.2cqw monospace;letter-spacing:.18em}
+@media(prefers-reduced-motion:no-preference){#contents.bound[open] #jacket{transform-origin:right;animation:openBook .6s ease-out}@keyframes openBook{from{transform:perspective(1400px) rotateY(86deg);filter:brightness(.4)}}}
+@media(max-width:680px){#contents.bound[open]{display:block;overflow:auto;width:min(94vw,440px)}#contents.bound #jacket{aspect-ratio:2/3}#chapters{max-height:none}#contents.bound:not(.intro) #jacket{display:none}}
 </style>
 <section id="reader">
 <header><div aria-live="polite"><span id="count"></span><span id="title"></span></div><div class="tools"><button id="motion"></button><button id="zoom">Powiększ</button></div></header>
 <div id="stage"><div id="book"></div></div>
 <nav><button id="prev">‹ Wstecz</button><button id="index">Spis rozdziałów</button><button id="exit" hidden>Menu</button><button id="next">Dalej ›</button></nav>
 </section>
-<dialog id="contents"><button id="close" aria-label="Zamknij">×</button><h2>Spis rozdziałów</h2></dialog>
+<dialog id="contents"><button id="jacket" hidden aria-label="Otwórz komiks"><canvas></canvas><strong>Starszy<br>Galaktyczny<br>Wojownik</strong><small>Polskie Siły Kosmiczne</small></button><div id="chapters"><button id="close" aria-label="Zamknij">×</button><h2>Spis rozdziałów</h2></div></dialog>
 <script>
 let c;const $=s=>document.querySelector(s),titles=['Sobota','Zielony Brzeg','Rdzawe Morze','Biała Cisza','Las Zarodników','Szklane Wydmy','Księżyc Echa','Martwy Sad','Popioły Oriona','Lodowe Iglice','Ostatnia Rubież','Triumf','Po służbie']
 let n=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0
@@ -162,9 +173,9 @@ $('#zoom').onclick=()=>{wide=!wide;book.classList.toggle('wide',wide);stage.scro
 $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1)
 titles.forEach((s,i)=>{
  const b=document.createElement('button');b.dataset.page=i;b.textContent=String(i+1).padStart(2,'0')+'   ·   '+s
- b.onclick=()=>{toc.close();go(i)};toc.append(b)
+ b.onclick=()=>{toc.close();go(i)};$('#chapters').append(b)
 })
-$('#index').onclick=()=>{toc.showModal();toc.querySelector('[aria-current=true]')?.focus()}
+$('#index').onclick=()=>{toc.classList.remove('intro');toc.showModal();toc.querySelector('[aria-current=true]')?.focus()}
 $('#close').onclick=()=>toc.close()
 toc.onclick=e=>{if(e.target===toc){const r=toc.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)toc.close()}}
 onkeydown=e=>{
@@ -183,7 +194,16 @@ book.onpointerup=e=>{
  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1)
  else if(Math.hypot(dx,dy)<8&&!wide){const r=book.getBoundingClientRect();move(x<r.left+r.width/2?-1:1)}
 }
-window.attachGame=(page,library,action,leave,rustle)=>{
+window.attachGame=(page,library,action,leave,rustle,cover)=>{
+ if(library&&cover){
+  const dst=$('#jacket canvas')
+  dst.width=cover.width;dst.height=cover.height;dst.getContext('2d').drawImage(cover,0,0)
+  $('#jacket').hidden=false
+  $('#jacket').onclick=()=>{toc.close();go(0)}
+  toc.classList.add('bound','intro')
+  toc.showModal()
+  toc.scrollTop=0
+ }
  exit=leave;window.rustle=rustle;locked=!library&&page!==10
  for(const id of ['#prev','#next','#index'])$(id).hidden=locked
  $('#exit').onclick=leave;$('#exit').textContent=locked?action:'Menu';$('#exit').classList.toggle('solo',locked)
