@@ -1,22 +1,196 @@
 <!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SGW • Sobota w Szczecinie · Tusz i akwarela B</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101419;color:#fff;font:700 14px Arial}nav{display:flex;align-items:center;justify-content:center;gap:6px;position:sticky;top:0;background:#101419ed;z-index:2;height:52px}button,select{font:inherit;border:1px solid #676869;background:#202632;color:white;padding:8px;cursor:pointer;border-radius:4px}select{max-width:39vw}button:disabled{opacity:.3}button:hover,button:focus{background:#a41031}main{position:relative;width:min(100%,calc((100dvh - 60px)*.66667));margin:auto;box-shadow:0 10px 40px #000}main.wide{width:min(100%,1024px)}img{display:block;width:100%}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-main{aspect-ratio:2/3;filter:saturate(.75);background:#12161a}
-#grill{position:absolute;left:0;top:66.99%;height:32.94%;width:100%;object-fit:fill}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f5e6ca;--ink:#271b17;--red:#a92728;--gold:#e6bb77}
+body{margin:0;color:var(--paper);background:radial-gradient(ellipse at center,#3a302a,#161619 72%,#0d0e12);font:600 14px Arial,sans-serif}
+#reader{display:grid;grid-template-rows:auto 1fr auto;height:100dvh;gap:12px;padding:10px 16px 14px}
+header,nav,.tools{display:flex;align-items:center;justify-content:center;gap:10px}
+header,nav{width:min(100%,1220px);margin:auto}
+header{justify-content:space-between}
+#title{font:bold italic clamp(15px,2.4vh,24px) Georgia,serif;letter-spacing:.03em}
+#count{font:700 12px monospace;letter-spacing:.08em;color:var(--gold);margin-right:15px}
+button{color:inherit;cursor:pointer;background:#272325;border:1px solid #73604d;padding:10px 17px;border-radius:3px;font:800 13px Arial;text-transform:uppercase;letter-spacing:.04em}
+button:hover,button:focus-visible,button[aria-pressed=true]{background:#533830;border-color:var(--gold)}
+button:disabled{opacity:.36;cursor:default}
+#next,#exit.solo{background:#a51d31;border-color:#de6a60;color:white}
+#next:hover,#exit.solo:hover{background:#c32a37}
+#prev,#next{min-width:132px}
+#stage{min-height:0;display:grid;place-items:center;container-type:size;overflow:auto;touch-action:pan-y pinch-zoom}
+#book{position:relative;display:flex;width:min(calc(100cqw - 16px),calc((100cqh - 16px)*var(--leaves)*2/3));aspect-ratio:var(--leaves)/1.5;box-shadow:0 0 0 2px #c9ab7f,0 3px #8e775d,0 5px #dbc6a6,0 7px #3a211b,0 12px 30px #000b;background:var(--paper);isolation:isolate}
+#book.wide{--leaves:1;width:clamp(670px,calc(100cqw - 16px),1024px);margin:8px auto 16px;justify-self:start;align-self:start;touch-action:pan-x pan-y pinch-zoom}
+.leaf{position:relative;width:calc(100% / var(--leaves));height:100%;filter:saturate(.75);background:var(--paper);cursor:pointer}
+.leaf img,.leaf canvas,#fold{display:block;position:absolute;inset:0;width:100%;height:100%}
+.leaf .grill{top:66.99%;height:32.94%}
+#book.pair:after{content:"";position:absolute;inset:0 46%;pointer-events:none;background:linear-gradient(90deg,transparent,#391b0f26 41%,#21130ed6 49.6%,#6b4c33ab 51%,#462d1924 63%,transparent)}
+#fold{z-index:3;pointer-events:none;filter:saturate(.75)}
+#contents{background:var(--paper);color:var(--ink);border:4px double #6f4831;width:min(470px,95vw);padding:18px 22px;max-height:90dvh;box-shadow:0 14px 80px #000b}
+#contents::backdrop{background:#050608c9}
+#contents h2{margin:4px 0 15px;font:bold italic 26px Georgia}
+#contents button{background:transparent;display:block;width:100%;text-align:left;border:none;border-top:1px solid #88684355;padding:9px;color:inherit}
+#contents button:is(:hover,:focus-visible,[aria-current=true]){background:#902621;color:white}
+#contents #close{float:right;width:auto;border:0;font-size:20px;padding:1px 9px}
 [hidden]{display:none!important}
-@media(max-width:470px){nav{gap:3px;padding:4px}select{min-width:0}button,select{font-size:13px;padding:7px 5px}}
-</style><nav><button id="prev" aria-label="Wstecz">❮</button><select aria-label="Rozdział"></select><button id="next" aria-label="Dalej">❯</button><button id="motion"></button><button id="zoom">Rozmiar</button></nav><main><img alt=""><img id="grill" hidden alt=""><canvas width="1024" height="1536"></canvas></main>
+@media(max-width:680px),(max-height:530px){
+#reader{padding:5px;gap:4px}button{padding:9px 6px;font-size:11px;letter-spacing:0}nav,.tools,header{gap:4px}
+#prev,#next{min-width:0}#title{font-size:14px}#count{display:block;font-size:10px;margin:0}nav{flex-wrap:wrap}
+}
+#stage:has(.wide){touch-action:pan-x pan-y pinch-zoom}
+</style>
+<section id="reader">
+<header><div aria-live="polite"><span id="count"></span><span id="title"></span></div><div class="tools"><button id="motion"></button><button id="zoom">Powiększ</button></div></header>
+<div id="stage"><div id="book"></div></div>
+<nav><button id="prev">‹ Wstecz</button><button id="index">Spis rozdziałów</button><button id="exit" hidden>Menu</button><button id="next">Dalej ›</button></nav>
+</section>
+<dialog id="contents"><button id="close" aria-label="Zamknij">×</button><h2>Spis rozdziałów</h2></dialog>
 <script>
-const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),im=$('img'),sel=$('select'),titles=['Sobota','Zielony Brzeg','Rdzawe Morze','Biała Cisza','Las Zarodników','Szklane Wydmy','Księżyc Echa','Martwy Sad','Popioły Oriona','Lodowe Iglice','Ostatnia Rubież','Triumf','Po służbie']
+let c;const $=s=>document.querySelector(s),titles=['Sobota','Zielony Brzeg','Rdzawe Morze','Biała Cisza','Las Zarodników','Szklane Wydmy','Księżyc Echa','Martwy Sad','Popioły Oriona','Lodowe Iglice','Ostatnia Rubież','Triumf','Po służbie']
 let n=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0
 const images=["./komiks-b/00.png","./komiks-b/01.png","./komiks-b/02.png","./komiks-b/03.png","./komiks-b/04.png","./komiks-b/05.png","./komiks-b/06.png","./komiks-b/07.png","./komiks-b/08.png","./komiks-b/09.png","./komiks-b/10.png","./komiks-b/11.png","./komiks-b/12.png","./komiks-b/grill.png"];const file=i=>images[i]
 
-titles.forEach((s,i)=>sel.add(new Option(String(i).padStart(2,'0')+'  '+s,i)))
-function go(i){n=Math.min(12,Math.max(0,i));sel.value=n;im.src=file(n);const grill=$('#grill');grill.hidden=n!==0;if(!n&&!grill.hasAttribute('src'))grill.src=file(13);im.alt=titles[n];$('#prev').disabled=!n;$('#next').disabled=n===12;location.hash=n;scrollTo(0,0);t=0;paint()}
-sel.onchange=()=>go(+sel.value);$('#prev').onclick=()=>go(n-1);$('#next').onclick=()=>go(n+1);$('#zoom').onclick=()=>$('main').classList.toggle('wide')
+const book=$('#book'),stage=$('#stage'),toc=$('#contents'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let leaves=[],focusPage=0,wide=false,locked=false,exit=null,serial=0,turn=0
+const pair=()=>!wide&&!locked&&stage.clientWidth>=720&&stage.clientWidth>stage.clientHeight*1.04
+function leaf(i){
+ const el=document.createElement('div'),image=new Image(),fx=document.createElement('canvas')
+ el.className='leaf'
+ if(i===13){
+  fx.width=1024;fx.height=1536;el.append(fx)
+  const pen=fx.getContext('2d')
+  pen.fillStyle='#efe1c4';pen.fillRect(0,0,1024,1536)
+  pen.strokeStyle='#6e4a32';pen.lineWidth=4
+  for(const d of [38,48])pen.strokeRect(d,d,1024-2*d,1536-2*d)
+  pen.textAlign='center';pen.fillStyle='#79271c';pen.font='bold italic 114px Georgia';pen.fillText('Koniec',512,788)
+  pen.fillStyle='#533d2c';pen.font='bold 27px Georgia';pen.fillText('S O B O T A   W   S Z C Z E C I N I E',512,866)
+  return {el,i}
+ }
+ image.src=file(i);image.alt=titles[i];el.append(image)
+ if(i===0){const grill=new Image();grill.src=file(13);grill.alt='';grill.className='grill';el.append(grill)}
+ fx.width=1024;fx.height=1536;el.append(fx)
+ return {el,i,ctx:fx.getContext('2d')}
+}
+function paint(){
+ for(const page of leaves){if(!page.ctx)continue;c=page.ctx;n=page.i;drawPage()}
+}
+function snapshot(page){
+ const out=document.createElement('canvas');out.width=1024;out.height=1536
+ const ctx=out.getContext('2d')
+ for(const img of page.el.children)ctx.drawImage(img,0,img.classList.contains('grill')?1029:0,1024,img.classList.contains('grill')?506:1536)
+ return out
+}
+function flip(before,forward){
+ const dual=leaves.length===2,from=forward?before.length-1:0,to=forward?0:leaves.length-1
+ const face=snapshot(before[from]),back=dual?snapshot(leaves[to]):null
+ const fold=document.createElement('canvas');fold.id='fold'
+ const w=fold.width=1024*leaves.length,h=fold.height=1536,ctx=fold.getContext('2d')
+ book.append(fold)
+ const start=performance.now(),dir=forward?1:-1,hinge=dual?1024:forward?0:1024
+ function step(now){
+  const u=Math.min(1,Math.max(0,(now-start)/(dual?755:550)))
+  if(u>=1){fold.remove();turn=0;return}
+  const p=u*u*(3-2*u),lift=Math.sin(p*Math.PI)
+  ctx.clearRect(0,0,w,h)
+  if(dual)ctx.drawImage(snapshotStill,to*1024,0)
+  const angle=p*Math.PI*(dual?1:.64),reverse=angle>Math.PI/2
+  const side=reverse?-dir:dir
+  const shadow=ctx.createLinearGradient(hinge,0,hinge+side*1024,0)
+  shadow.addColorStop(0,'rgba(33,16,6,'+.42*lift+')');shadow.addColorStop(1,'rgba(33,16,6,0)')
+  ctx.fillStyle=shadow;ctx.fillRect(hinge,0,side*1024,h)
+  let x=hinge
+  for(let j=0;j<128;j++){
+   const k=(j+.5)/128,a=angle+lift*(.5-k)*.94,dx=dir*8*Math.cos(a),rev=a>Math.PI/2
+   const src=rev?back:face
+   if(src){
+    const sx=(dir>0)!==rev?j*8:1016-j*8
+    const left=Math.min(x,x+dx),width=Math.abs(dx)+1,rise=lift*k*25
+    ctx.drawImage(src,sx,0,8,h,left,-rise,width,h+2*rise)
+    ctx.fillStyle='rgba(47,24,10,'+lift*(.09+.34*(1-k))+')'
+    ctx.fillRect(left,-rise,width,h+2*rise)
+   }
+   x+=dx
+  }
+  turn=requestAnimationFrame(step)
+ }
+ const snapshotStill=dual?snapshot(before[to]):null
+ step(start)
+}
+function update(){
+ const first=leaves[0].i,end=Math.min(12,leaves.at(-1).i)
+ $('#count').textContent=(first+1)+(first===end?'':'–'+(end+1))+' / '+titles.length
+ $('#title').textContent=leaves.map(l=>titles[l.i]).filter(Boolean).join('  ·  ')
+ $('#prev').disabled=!first
+ $('#next').disabled=!exit&&end===12
+ $('#next').textContent=end===12&&exit?'Menu główne':'Dalej ›'
+ $('#exit').hidden=!exit||(!locked&&end===12)
+ $('#zoom').textContent=wide?'Dopasuj':'Powiększ'
+ $('#zoom').setAttribute('aria-pressed',String(wide))
+ for(const item of toc.querySelectorAll('[data-page]'))item.setAttribute('aria-current',String(+item.dataset.page===focusPage))
+}
+async function go(i,animate=true){
+ const token=++serial
+ focusPage=Math.max(0,Math.min(12,Math.trunc(i)||0))
+ const first=pair()?focusPage-focusPage%2:focusPage
+ const pages=pair()?[first,first+1]:[first]
+ if(leaves.length===pages.length&&leaves[0]?.i===first){update();return}
+ const incoming=pages.map(leaf)
+ try{await Promise.all(incoming.flatMap(l=>Array.from(l.el.querySelectorAll('img'),img=>img.decode())))}
+ catch{if(token===serial)$('#title').textContent='Nie udało się wczytać strony';return}
+ if(token!==serial)return
+ const before=leaves
+ cancelAnimationFrame(turn);turn=0
+ leaves=incoming;t=0
+ book.classList.toggle('pair',pages.length===2)
+ book.style.setProperty('--leaves',pages.length)
+ book.classList.toggle('wide',wide)
+ book.replaceChildren(...leaves.map(l=>l.el))
+ stage.scrollTop=stage.scrollLeft=0;paint();update()
+ if(animate&&before.length===leaves.length&&!reduced.matches){
+  const forward=first>before[0].i
+  flip(before,forward)
+  window.rustle?.(forward)
+ }
+}
+function move(d){
+ if(!leaves.length||toc.open)return
+ const a=leaves[0].i,b=Math.min(12,leaves.at(-1).i)
+ if(locked||d>0&&b===12){if(d>0)exit?.();return}
+ if(d<0&&!a)return
+ go(d>0?b+1:a-1)
+}
 function label(){$('#motion').textContent=run?'Pauza':'Animuj'}
 $('#motion').onclick=()=>{run=!run;label();paint()}
-onkeydown=e=>{if(e.target===sel)return;if(e.key==='ArrowRight')go(n+1);if(e.key==='ArrowLeft')go(n-1)}
+$('#zoom').onclick=()=>{wide=!wide;book.classList.toggle('wide',wide);stage.scrollTop=stage.scrollLeft=0;go(focusPage,false)}
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1)
+titles.forEach((s,i)=>{
+ const b=document.createElement('button');b.dataset.page=i;b.textContent=String(i+1).padStart(2,'0')+'   ·   '+s
+ b.onclick=()=>{toc.close();go(i)};toc.append(b)
+})
+$('#index').onclick=()=>{toc.showModal();toc.querySelector('[aria-current=true]')?.focus()}
+$('#close').onclick=()=>toc.close()
+toc.onclick=e=>{if(e.target===toc){const r=toc.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)toc.close()}}
+onkeydown=e=>{
+ if(toc.open)return
+ if(e.key==='Escape'){e.preventDefault();exit?.();return}
+ if(['ArrowRight','ArrowLeft','PageUp','PageDown'].includes(e.key)){e.preventDefault();move(['ArrowRight','PageDown'].includes(e.key)?1:-1)}
+}
+let down
+book.onpointerdown=e=>{down=e.isPrimary?[e.clientX,e.clientY]:null}
+book.onpointercancel=()=>down=null
+book.ondragstart=e=>e.preventDefault()
+book.onpointerup=e=>{
+ if(!down||locked)return
+ const [x,y]=down;down=null
+ const dx=e.clientX-x,dy=e.clientY-y
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1)
+ else if(Math.hypot(dx,dy)<8&&!wide){const r=book.getBoundingClientRect();move(x<r.left+r.width/2?-1:1)}
+}
+window.attachGame=(page,library,action,leave,rustle)=>{
+ exit=leave;window.rustle=rustle;locked=!library&&page!==10
+ for(const id of ['#prev','#next','#index'])$(id).hidden=locked
+ $('#exit').onclick=leave;$('#exit').textContent=locked?action:'Menu';$('#exit').classList.toggle('solo',locked)
+ go(page,false)
+}
+new ResizeObserver(()=>{if(leaves.length&&pair()!==(leaves.length===2))go(focusPage,false)}).observe(stage)
+
 function light(x,y,r,col,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');c.globalAlpha=a;c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=1}
 const flame='#ff6c14',blue='#47eeff'
 function embers(x,y,w,h){light(x,y,w*.56,flame,.35+.12*Math.sin(t*21));for(let j=0;j<35;j++){let p=(j*.618+t*(.4+j%5*.08))%1;light(x+Math.sin(j*47)*w*.45+15*Math.sin(j+5*p),y-h*p,3+j%5,'#ffb229',(1-p)*.91)}}
@@ -55,7 +229,7 @@ function parade(){c.save();c.globalCompositeOperation="source-over";function sil
 
 
 
-function paint(){
+function drawPage(){
 c.clearRect(0,0,1024,1536)
 if(!run)return
 c.save();c.globalCompositeOperation='lighter'
